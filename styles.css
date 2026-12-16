@@ -14,23 +14,27 @@ html {
 }
 
 body {
-  font-family: 'Segoe UI', sans-serif;
+  font-family: 'Inter', sans-serif;
   color: var(--text-color);
   background-color: var(--bg-color);
 }
 
 :root {
   /* Primary branding */
-  --primary:   #007acc;
-  --primary-dark: #005fa3;
+  --primary: #26D9FF;
+  --primary-dark: #18B6D9;
 
   /* Secondary accents */
-  --secondary: #ff6f61;
+  --secondary: #4F6BFF;
 
   /* Neutrals */
-  --text-color:   #333333;
-  --bg-color:     #ffffff;
-  --muted-color:  #777777;
+  --bg-color: #08153B;
+
+  --card-bg: #122256;
+
+  --text-color: #FFFFFF;
+
+  --muted-color: #B5BED8;
 }
 
 /* Base styles apply to all viewports */
@@ -64,13 +68,13 @@ body {
     justify-content: space-between;
     align-items: center;
     padding: 1rem 2rem;
-    background-color: #fff;
+    background-color: var(--bg-color);
 }
 /*Logo styling*/
 .logo {
     font-size: 1.5rem;
     font-weight: bold;
-    color: #333;
+    color: var(--text-color);
     text-decoration: none;
 }
 
@@ -82,7 +86,7 @@ body {
 }
 .nav-list a {
     text-decoration: none;
-    color: #333;
+    color: var(--text-color);
     font-weight: 500;
 }
 .nav-list a:hover {
@@ -153,17 +157,60 @@ body {
 .nav-list a:hover::after {
   transform: scaleX(1);
 }
-
+/* Hero section styling */
 .hero {
     display: flex;
     justify-content: center;  /*horizontal centering*/
     align-items: center;       /* vertical centering */
     min-height: 80vh;          /* adjust as needed */
     padding: 2rem;
-    background-color: #f5f5f5;
+    background-color: var(--bg-color);
 }
 .hero-content {
   text-align: center;
+}
+.hero-content h1 {
+    font-size: 3.5rem;
+    color: var(--text-color);
+}
+
+.hero-content p {
+    color: var(--muted-color);
+    max-width: 700px;
+    margin: 1rem auto;
+}
+.hero-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+.hero-links a {
+    color: var(--muted-color);
+    font-size: 1.8rem;
+    transition: all 0.3s ease;
+}
+.hero-links a:hover {
+    color: var(--primary);
+
+    transform: translateY(-3px);
+
+    text-shadow:
+        0 0 10px rgba(38, 217, 255, 0.5),
+        0 0 20px rgba(38, 217, 255, 0.3);
+}
+/* GitHub profile link styling */
+.github-profile-link {
+    display: inline-block;
+    margin-top: 2rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.github-profile-link:hover {
+    color: #fff;
 }
 
 /* Button styling for context */
@@ -180,8 +227,7 @@ body {
 .btn-primary:hover {
   background-color: var(--primary-dark);
 }
-
-
+/* Features section styling */
 .features {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -190,29 +236,41 @@ body {
 }
 
 .feature-item {
-  background-color: #fff;
+  background-color: var(--card-bg);
   padding: 2rem;
-  border-radius: 8px;
   text-align: center;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 12px;
+  border: 1px solid rgba(38, 217, 255, 0.15);
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease,
+              border-color 0.3s ease;
 }
 
 .feature-item:hover {
   transform: translateY(-5px);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 10px 25px rgba(38, 217, 255, 0.15);
+  border-color: var(--primary);
 }
-
+.feature-item h2 {
+  color: var(--text-color);
+  margin-bottom: 1rem;
+}
+.feature-item p {
+  color: var(--muted-color);
+}
 .feature-icon {
   width: 60px;
   height: 60px;
   margin-bottom: 1rem;
+  filter: brightness(0) saturate(100%) invert(77%) sepia(99%) saturate(1250%) hue-rotate(160deg) brightness(104%) contrast(101%);
 }
-
+/* Footer styling */
 .site-footer {
-  background-color: #333;       /* contrasting dark background */
-  color: #f5f5f5;               /* light text for readability */
+  background-color: #050e29;
+  color: var(--text-color);               /* light text for readability */
   text-align: center;           
   padding: 2rem 1rem;
+  border-top: 1px solid rgba(38, 217, 255, 0.15);
 }
 
 .footer-content {
@@ -244,11 +302,12 @@ body {
 /* Contact Info */
 .contact-info p {
   margin: 0.25rem 0;
+  color: var(--muted-color);
 }
 
 .contact-info a {
-  color: #f5f5f5;
-  text-decoration: underline;
+  color: var(--text-color);
+  text-decoration: none;
   transition: color 0.3s ease;
 }
 
@@ -269,11 +328,14 @@ body {
   padding: 4rem 2rem;
   text-align: center;
 }
-
+.contact-form .section-title {
+  color: var(--text-color);
+  margin-bottom: 3rem;
+}
 .contact-form .form-group {
   margin-bottom: 1.5rem;
   text-align: left;
-  max-width: 500px;
+  max-width: 600px;
   margin-left: auto;
   margin-right: auto;
 }
@@ -287,22 +349,28 @@ body {
 .contact-form input,
 .contact-form textarea {
   width: 100%;
-  padding: 0.75rem;
-  border: 1px solid var(--muted-color);
-  border-radius: 4px;
+  padding: 0.9rem;
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid rgba(38, 217, 255, 0.2);
+  border-radius: 8px;
   font-size: 1rem;
-  transition: border-color 0.3s ease;
+  transition: all 0.3s ease;
+}
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: var(--muted-color);
 }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
   outline: none;
   border-color: var(--primary);
+  box-shadow: 0 0 10px rgba(38, 217, 255, 0.3);
 }
 
 .contact-form .btn-primary {
   margin-top: 1rem;
-  padding: 0.75rem 2rem;
 }
 
 @media (min-width: 600px) {
@@ -397,17 +465,23 @@ body {
 }
 
 .skill-card {
-    background: #fff;
+    background: var(--card-bg);
     padding: 2rem;
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border: 1px solid rgba(38, 217, 255, 0.15);
     transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
 }
 
 .skill-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 15px rgba(38, 217, 255, 0.20),
+        0 0 30px rgba(38, 217, 255, 0.10);
 }
 
 .skill-card h3 {
@@ -422,7 +496,7 @@ body {
 }
 
 .skill-badge {
-    background: #eef6ff;
+    background: rgba(38, 217, 255, 0.15);
     color: var(--primary);
     padding: 0.5rem 1rem;
     border-radius: 999px;
