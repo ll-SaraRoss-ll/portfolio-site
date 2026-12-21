@@ -756,3 +756,178 @@ a.project-btn:hover {
         opacity: 0;
     }
 }
+/* ==========================
+   PROJECT CASE STUDY
+========================== */
+
+.case-study-page {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+}
+
+/* HEADER */
+
+.case-study-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.case-study-header h1 {
+    font-size: 3rem;
+    color: var(--text-color);
+    margin-bottom: 1rem;
+}
+
+.case-study-subtitle {
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.case-study-intro {
+    color: var(--muted-color);
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 0 auto;
+}
+/* CASE STUDY CONTENT */
+
+.case-study-section {
+    background-color: var(--card-bg);
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+
+    border-radius: 12px;
+
+    border: 1px solid rgba(38, 217, 255, 0.15);
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.case-study-section:hover {
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 15px rgba(38, 217, 255, 0.10),
+        0 0 25px rgba(38, 217, 255, 0.05);
+}
+
+.case-study-section h2 {
+    color: var(--primary);
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.case-study-section h3 {
+    color: var(--text-color);
+    margin: 1.5rem 0 1rem;
+}
+
+.case-study-section p {
+    color: var(--muted-color);
+    line-height: 1.9;
+    margin-bottom: 1rem;
+}
+/* CASE STUDY LISTS */
+
+.case-study-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.5rem;
+}
+
+.case-study-list li {
+    position: relative;
+
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+
+    color: var(--muted-color);
+    line-height: 1.8;
+}
+
+.case-study-list li::before {
+    content: "▹";
+
+    position: absolute;
+    left: 0;
+
+    color: var(--primary);
+    font-weight: bold;
+}
+
+.case-study-list strong {
+    color: var(--text-color);
+}
+/* BACK TO PROJECTS */
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 2rem;
+
+    color: var(--primary);
+    text-decoration: none;
+
+    font-weight: 500;
+
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: var(--text-color);
+}
+
+
+/* CASE STUDY FOOTER */
+
+.case-study-footer {
+    text-align: center;
+    margin-top: 4rem;
+    padding: 2rem;
+}
+
+.case-study-footer h2 {
+    color: var(--text-color);
+    margin-bottom: 1rem;
+}
+
+.case-study-footer p {
+    color: var(--muted-color);
+    margin-bottom: 1.5rem;
+}
+
+.case-study-footer .project-links {
+    justify-content: center;
+}
+/* CASE STUDY MOBILE LAYOUT */
+
+@media (max-width: 768px) {
+
+    .case-study-page {
+        padding: 3rem 1rem;
+    }
+
+    .case-study-header h1 {
+        font-size: 2.2rem;
+    }
+
+    .case-study-section {
+        padding: 1.5rem;
+    }
+
+    .case-study-section h2 {
+        font-size: 1.3rem;
+    }
+
+    .case-study-intro {
+        font-size: 1rem;
+    }
+
+    .case-study-footer {
+        padding: 1.5rem 0;
+    }
+
+}
